@@ -98,9 +98,9 @@ function Page() {
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="text-white">
               <div className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs backdrop-blur">
-                <Sparkles className="h-3 w-3" /> Versi Pintar 2.0
+                <Sparkles className="h-3 w-3" /> by Gibikey Studio
               </div>
-              <h1 className="text-3xl font-bold tracking-tight md:text-5xl">DailyBudget</h1>
+              <h1 className="text-3xl font-bold tracking-tight md:text-5xl">Gibikey Budget</h1>
               <p className="mt-2 max-w-md text-sm text-white/80 md:text-base">
                 Atur anggaran keluarga harian dengan kategori, insight otomatis, dan alokasi tabungan.
               </p>
