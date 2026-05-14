@@ -13,8 +13,8 @@ import { calculate, formatIDR } from "@/lib/budget";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "DailyBudget — Anggaran Keluarga Pintar" },
-      { name: "description", content: "Tool anggaran harian keluarga: kategori tagihan, insight pintar, alokasi tabungan otomatis, ekspor CSV & WhatsApp." },
+      { title: "Gibikey Studio — Anggaran Keluarga Pintar" },
+      { name: "description", content: "Tool anggaran harian keluarga oleh Gibikey Studio: kategori tagihan, insight pintar, alokasi tabungan otomatis, ekspor CSV & WhatsApp." },
     ],
   }),
   component: Page,
