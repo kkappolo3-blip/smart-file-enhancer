@@ -197,7 +197,7 @@ function Page() {
         </div>
 
         <footer className="mt-12 border-t pt-6 text-center text-xs text-muted-foreground">
-          © {new Date().getFullYear()} Gibikey Studio · Data tersimpan lokal di browser Anda
+          © Gibikey Studio · Data tersimpan lokal di browser Anda
         </footer>
       </main>
     </div>
