@@ -197,7 +197,7 @@ function Page() {
         </div>
 
         <footer className="mt-12 border-t pt-6 text-center text-xs text-muted-foreground">
-          DailyBudget · Data tersimpan lokal di browser Anda
+          © {new Date().getFullYear()} Gibikey Studio · Data tersimpan lokal di browser Anda
         </footer>
       </main>
     </div>
