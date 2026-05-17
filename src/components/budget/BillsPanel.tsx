@@ -1,4 +1,4 @@
-import { Plus, Trash2, Receipt, Save } from "lucide-react";
+import { Plus, Trash2, Receipt, Save, FolderOpen } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -18,8 +18,24 @@ export function BillsPanel({ bills, setBills }: Props) {
 
   const saveTemplate = () => {
     const tpl = bills.filter((b) => b.name && b.amount > 0);
+    if (tpl.length === 0) return toast.error("Tidak ada tagihan untuk disimpan");
     localStorage.setItem("budget_bills_template", JSON.stringify(tpl));
     toast.success(`${tpl.length} tagihan disimpan ke template`);
+  };
+
+  const loadTemplate = () => {
+    const raw = localStorage.getItem("budget_bills_template");
+    if (!raw) return toast.error("Belum ada template tersimpan");
+    try {
+      const tpl: Bill[] = JSON.parse(raw);
+      if (!tpl.length) return toast.error("Template kosong");
+      // beri id baru supaya tidak bentrok dengan yg sudah ada
+      const fresh = tpl.map((b) => ({ ...b, id: crypto.randomUUID() }));
+      setBills(fresh);
+      toast.success(`${fresh.length} tagihan dimuat dari template`);
+    } catch {
+      toast.error("Template rusak");
+    }
   };
 
   return (
@@ -35,8 +51,11 @@ export function BillsPanel({ bills, setBills }: Props) {
           </div>
         </div>
         <div className="flex gap-1">
-          <Button size="sm" variant="ghost" className="h-8 gap-1 text-xs" onClick={saveTemplate}>
-            <Save className="h-3.5 w-3.5" />
+          <Button size="sm" variant="ghost" className="h-8 gap-1 text-xs" onClick={loadTemplate} title="Muat template">
+            <FolderOpen className="h-3.5 w-3.5" /> Muat
+          </Button>
+          <Button size="sm" variant="ghost" className="h-8 gap-1 text-xs" onClick={saveTemplate} title="Simpan sebagai template">
+            <Save className="h-3.5 w-3.5" /> Simpan
           </Button>
           <Button size="sm" variant="ghost" className="h-8 gap-1 text-xs"
             onClick={() => setBills([...bills, { id: crypto.randomUUID(), name: "", amount: 0, day: 1, freq: 0, category: "lain" }])}>
