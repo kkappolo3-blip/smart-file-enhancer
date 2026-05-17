@@ -79,11 +79,16 @@ export function calculate(input: BudgetInput): BudgetResult {
   let totalBills = 0;
   for (const b of input.bills) {
     if (!b.amount || b.amount <= 0) continue;
+    // Cari index pertama dimana tanggal cocok dengan b.day di dalam periode
     let firstIdx = -1;
     for (let i = 0; i < days; i++) {
       if (breakdown[i].date.getDate() === b.day) { firstIdx = i; break; }
     }
-    if (firstIdx === -1) continue;
+    // Fallback: jika tanggal jatuh tempo tidak ada dalam periode
+    // (mis. periode 5–25, tagihan tgl 1), tetap hitung sekali di hari pertama
+    // supaya tagihan tidak hilang diam-diam.
+    if (firstIdx === -1) firstIdx = 0;
+
     if (b.freq === 0) {
       breakdown[firstIdx].bills.push(b);
       breakdown[firstIdx].billsTotal += b.amount;
@@ -97,12 +102,16 @@ export function calculate(input: BudgetInput): BudgetResult {
     }
   }
 
-  const savings = Math.max(0, Math.round(((totalIncome - totalBills) * input.savingsPct) / 100));
+  // Tabungan hanya dihitung jika ada sisa setelah tagihan (tidak boleh negatif)
+  const afterBills = totalIncome - totalBills;
+  const savings = afterBills > 0
+    ? Math.max(0, Math.round((afterBills * input.savingsPct) / 100))
+    : 0;
   const net = totalIncome - totalBills - savings;
   const round = Math.max(1000, input.roundTo || 10000);
-  let daily = Math.floor(net / days / round) * round;
+  let daily = net > 0 ? Math.floor(net / days / round) * round : 0;
   if (daily < 0) daily = 0;
-  const remainder = net - daily * days;
+  const remainder = Math.max(0, net - daily * days);
 
   for (const d of breakdown) {
     d.daily = daily;
